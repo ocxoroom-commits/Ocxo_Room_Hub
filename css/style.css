@@ -78,3 +78,22 @@
   }
   .link .label { font-size: 12px; }
 }
+
+
+/* Additional action and ambient reactions. */
+.stage.energize img { animation: energyReact 3.6s ease-in-out 1, breathe 4.2s ease-in-out infinite; }
+.stage.blink img { animation: blinkReact .75s ease-in-out 1, breathe 4.2s ease-in-out infinite; }
+.stage.look img { animation: lookReact .9s ease-in-out 1, breathe 4.2s ease-in-out infinite; }
+.stage.wiggle img { animation: wiggleReact .9s ease-in-out 1, breathe 4.2s ease-in-out infinite; }
+@keyframes energyReact {
+  0%,100% { transform:translateY(0) scale(1); filter:drop-shadow(0 18px 30px #a64cff55); }
+  35% { transform:translateY(-13px) scale(1.035); filter:drop-shadow(0 0 34px #bd7bff); }
+  70% { transform:translateY(0) scale(1.015); filter:drop-shadow(0 0 22px #bd7bff); }
+}
+@keyframes blinkReact { 0%,100% { transform:scaleY(1); } 45% { transform:scaleY(.97); } }
+@keyframes lookReact { 0%,100% { translate:0 0; } 50% { translate:7px 0; rotate:1deg; } }
+@keyframes wiggleReact { 0%,100% { rotate:0deg; } 30% { rotate:-2deg; } 65% { rotate:2deg; } }
+@media (min-width:641px) {
+  .actions { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .action { min-width:0; padding-left:8px; padding-right:8px; }
+}
