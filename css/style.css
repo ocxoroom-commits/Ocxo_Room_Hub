@@ -36,3 +36,45 @@
   .stage { height: 250px; }
   .stage img { max-width: min(100%, 260px); }
 }
+
+/* Стикеры сервисов Ocxo_Room: 3 в первой строке и 4 во второй. */
+.links {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.link {
+  grid-column: span 3;
+  min-height: 184px;
+  padding: 14px 10px 12px;
+  gap: 7px;
+}
+.link:nth-child(-n+3) {
+  grid-column: span 4;
+}
+.link img {
+  width: min(100%, 116px);
+  height: 116px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px var(--glow));
+}
+.link .label {
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .link, .link:nth-child(-n+3) {
+    grid-column: span 1;
+    min-height: 142px;
+    padding: 10px 6px;
+  }
+  .link img {
+    width: min(100%, 96px);
+    height: 96px;
+  }
+  .link .label { font-size: 12px; }
+}
